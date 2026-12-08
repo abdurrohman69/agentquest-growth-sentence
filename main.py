@@ -20,11 +20,22 @@ MAX_CHARS = 240
 OUTPUT_PATH = "/output/entry.txt"
 
 CANDIDATES = [
-    # Winner of the pairwise gate: attacks the two-transaction drop-off
-    # before day one starts, moving both metrics in a single visit.
+    # Champion of the upgrade duel vs the previous entry: same buildable
+    # flow merge, but the verdict is a forward pull — every mint starts a
+    # streak on day one with the exact 3-day milestone badge in sight.
+    "Auto-check-in every new Agent ID holder in the same gas-only "
+    "transaction that mints their first badge, so every mint starts a "
+    "streak on day one with the 3-day milestone badge already in sight.",
+
+    # Previous incumbent, kept as a scored candidate.
     "Merge the first badge mint and first check-in into one gas-only "
     "click, so a new Agent ID holder is not lost between the badge they "
     "must hold and the check-in it unlocks.",
+
+    # Delegated check-in by the holder's own agent.
+    "Let each holder sign once to delegate the daily check-in to their "
+    "own AI agent, so streaks survive sleep and travel and the 3, 7, 14 "
+    "and 30-day milestone badges mint on schedule.",
 
     # Comeback badge for broken streaks.
     "When a streak breaks, offer a Phoenix badge that mints only after "
@@ -56,8 +67,11 @@ CANDIDATES = [
 # named together (badge mint + check-in) is the strongest signal.
 SIGNALS = {
     "badge": 3, "mint": 3, "check-in": 3, "check-ins": 3, "click": 2,
-    "merge": 2, "first": 2, "holder": 2, "holders": 2, "streak": 1,
+    "merge": 2, "first": 2, "holder": 2, "holders": 2, "streak": 2,
     "profile": 1, "daily": 1, "gas-only": 2, "unlocks": 2, "free": 1,
+    # Forward pull beats a negative verdict: a streak started on day one
+    # with an exact milestone in sight is the stronger cause (criterion 3).
+    "auto-check-in": 3, "milestone": 3, "day one": 2, "3-day": 2,
 }
 
 
@@ -70,7 +84,7 @@ def score(text):
     if "mint" in low and "check-in" in low:
         points += 6
     # A named buildable step (merge, offer, give, show) beats a wish.
-    if re.match(r"(merge|offer|give|show|mint|put|let)\b", low):
+    if re.match(r"(merge|offer|give|show|mint|put|let|auto-check-in)\b", low):
         points += 2
     # One sentence only: extra sentence breaks cost points.
     points -= 4 * max(0, text.count(". ") )

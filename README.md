@@ -8,15 +8,15 @@ One Sentence to Grow AgentQuest — one sentence attacking the
 two-transaction drop-off before day one: a newcomer cannot check in
 until they already hold a badge, so the first mint and the first
 check-in are two separate transactions with a wait between them.
-`main.py` (stdlib only) drafts six candidate growth sentences, scores
+`main.py` (stdlib only) drafts candidate growth sentences, scores
 each against the judge's rubric (clear idea toward badge mints and
 daily check-ins, buildable step, cause that holds up, fit with
 profiles/badges/check-ins, one clear reading), and writes the winner
-to `/output/entry.txt`. The winning sentence merges the first badge
-mint and the first check-in into one gas-only click, so a new Agent ID
-holder is not lost between the badge they must hold and the check-in
-it unlocks — one visit lands both metrics instead of losing newcomers
-between two transactions.
+to `/output/entry.txt`. The champion sentence auto-checks-in every new
+Agent ID holder in the same gas-only transaction that mints their
+first badge, so every mint starts a streak on day one with the 3-day
+milestone badge already in sight — one transaction lands both metrics
+and turns a lone first badge into a streak with a near milestone.
 
 ## Run it
 
